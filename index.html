@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- Week 3: HTML Tables for Structured Data Layout -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 3 - HTML Tables</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f0f4f8; max-width: 950px; margin: 0 auto; padding: 20px; }
+    h1 { text-align: center; color: #fff; background-color: #1d4e89; padding: 14px; }
+    h2 { color: #1d4e89; }
+    .wrap { overflow-x: auto; }
+
+    table.styled { border-collapse: separate; border-spacing: 4px; border: 3px solid #1d4e89; width: 100%; background-color: #fff; }
+    table.styled th, table.styled td { border: 1px solid #1d4e89; padding: 10px; text-align: center; }
+    table.styled th { background-color: #1d4e89; color: #fff; }
+    table.styled caption { font-weight: bold; padding: 8px; color: #1d4e89; }
+    .break  { background-color: #f9e79f; font-weight: bold; }
+    .math   { background-color: #d6eaf8; }
+    .cs     { background-color: #d5f5e3; }
+    .eng    { background-color: #fadbd8; }
+    .lab    { background-color: #e8daef; }
+
+    table.price { border-collapse: collapse; width: 100%; background-color: #fff; }
+    table.price th, table.price td { border: 2px solid #333; padding: 12px; }
+    table.price th { background-color: #333; color: #fff; }
+    table.price tr:nth-child(even) td { background-color: #eef2f7; }
+    table.price td.num { text-align: right; }
+  </style>
+</head>
+<body>
+
+  <h1>HTML Tables</h1>
+
+  <!-- TABLE 1: Student timetable with rowspan and colspan -->
+  <h2>1. Student Weekly Timetable</h2>
+  <div class="wrap">
+  <table class="styled">
+    <caption>Class Timetable - Semester 1</caption>
+    <tr>
+      <th>Day / Time</th>
+      <th>9:00 - 10:00</th>
+      <th>10:00 - 11:00</th>
+      <th>11:00 - 11:30</th>
+      <th>11:30 - 12:30</th>
+      <th>12:30 - 1:30</th>
+    </tr>
+    <tr>
+      <th>Monday</th>
+      <td class="math">Mathematics</td>
+      <td class="cs">Programming</td>
+      <td rowspan="5" class="break">B<br>R<br>E<br>A<br>K</td>
+      <td class="eng">English</td>
+      <td class="cs">Web Design</td>
+    </tr>
+    <tr>
+      <th>Tuesday</th>
+      <td class="cs">Web Design</td>
+      <td class="math">Mathematics</td>
+      <td class="eng">English</td>
+      <td class="cs">Programming</td>
+    </tr>
+    <tr>
+      <th>Wednesday</th>
+      <td colspan="2" class="lab">Computer Lab (2 hours)</td>
+      <td class="math">Mathematics</td>
+      <td class="eng">English</td>
+    </tr>
+    <tr>
+      <th>Thursday</th>
+      <td class="eng">English</td>
+      <td class="cs">Programming</td>
+      <td colspan="2" class="lab">Web Design Lab (2 hours)</td>
+    </tr>
+    <tr>
+      <th>Friday</th>
+      <td colspan="2" class="math">Mathematics Tutorial</td>
+      <td class="cs">Seminar</td>
+      <td class="break">Free Period</td>
+    </tr>
+  </table>
+  </div>
+
+  <!-- TABLE 2: Product price catalog (HTML attributes + sections) -->
+  <h2>2. Product Price Catalog</h2>
+  <div class="wrap">
+  <table class="price">
+    <caption><b>Computer Accessories Price List</b></caption>
+    <thead>
+      <tr>
+        <th>No.</th>
+        <th>Product</th>
+        <th>Category</th>
+        <th>Price (PKR)</th>
+        <th>Stock</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Wireless Mouse</td><td rowspan="2">Input Devices</td><td class="num">1,200</td><td>In stock</td></tr>
+      <tr><td>2</td><td>USB Keyboard</td><td class="num">1,800</td><td>In stock</td></tr>
+      <tr><td>3</td><td>Headphones</td><td rowspan="2">Audio</td><td class="num">2,500</td><td>Low stock</td></tr>
+      <tr><td>4</td><td>Bluetooth Speaker</td><td class="num">3,900</td><td>In stock</td></tr>
+      <tr><td>5</td><td>USB Flash Drive 32GB</td><td>Storage</td><td class="num">900</td><td>Out of stock</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><th colspan="3">Total Value of Listed Products</th><th class="num">10,300</th><th></th></tr>
+    </tfoot>
+  </table>
+  </div>
+
+  <!-- TABLE 3: Classic attributes -->
+  <h2>3. Table Using HTML Attributes</h2>
+  <table border="3" cellpadding="12" cellspacing="6" bgcolor="#fdebd0" width="60%" align="center">
+    <tr bgcolor="#b9770e">
+      <th><font color="#ffffff">Name</font></th>
+      <th><font color="#ffffff">Class</font></th>
+      <th><font color="#ffffff">Marks</font></th>
+    </tr>
+    <tr><td>Ali</td><td>BS-1</td><td>85</td></tr>
+    <tr><td>Sara</td><td>BS-1</td><td>92</td></tr>
+    <tr><td>Ahmed</td><td>BS-1</td><td>78</td></tr>
+  </table>
+
+  <p style="text-align:center; margin-top: 30px;">Week 3 Assignment | Made by [Your Name]</p>
+</body>
+</html>
